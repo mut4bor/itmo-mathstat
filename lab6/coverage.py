@@ -7,7 +7,7 @@ Q = 0.95
 sampleSizes = [10, 20, 30, 50, 60]
 OUTPUT = Path(__file__).with_suffix(".md")
 
-markdown = ["# Доля интервалов, содержащих математическое ожидание", ""]
+markdown = []
 
 for title, draw, trueMean in DISTRIBUTIONS:
     print(f"{title}, Q = {Q}, N = {N}")

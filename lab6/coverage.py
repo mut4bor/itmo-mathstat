@@ -11,16 +11,16 @@ markdown = ["# Доля интервалов, содержащих матема�
 
 for title, draw, trueMean in DISTRIBUTIONS:
     print(f"{title}, Q = {Q}, N = {N}")
-    print(f"{'n':>4} {'covered':>8} {'Q*':>7}")
+    print(f"{'n':>4} {'Q*':>7}")
     markdown.append(f"## {title}, Q = {Q}, N = {N}")
     markdown.append("")
-    markdown.append("| n | covered | Q* |")
-    markdown.append("|---|---|---|")
+    markdown.append("| n | Q* |")
+    markdown.append("|---|---|")
     for n in sampleSizes:
         lower, upper = studentInterval(draw((N, n)), Q)
         covered = ((lower <= trueMean) & (trueMean <= upper)).sum()
-        print(f"{n:>4} {covered:>8} {covered / N:>7.3f}")
-        markdown.append(f"| {n} | {covered} | {covered / N:.3f} |")
+        print(f"{n:>4} {covered / N:>7.3f}")
+        markdown.append(f"| {n} | {covered / N:.3f} |")
     print()
     markdown.append("")
 
